@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script>
+    Office.onReady(() => {
+      console.log("Smart Alerts loaded");
+    });
+
+    function onMessageSend(event) {
+      console.log("OnMessageSend fired");
+
+      // ✅ Example: allow send
+      event.completed({
+        allowEvent: true
+      });
+
+      // ❌ To BLOCK send (example)
+      /*
+      event.completed({
+        allowEvent: false,
+        errorMessage: "DocuSoft: Please complete required fields before sending."
+      });
+      */
+    }
+  </script>
+</head>
+<body></body>
+</html>
